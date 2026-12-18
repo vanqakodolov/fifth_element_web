@@ -1,0 +1,28 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пятая стихия</title><style>body{background:#211c20;color:#f5e6c8;font:16px system-ui;margin:16px auto;max-width:1100px;padding:0 12px}
+h2{font:24px Georgia;margin:8px 0}
+canvas{width:100%;display:block;cursor:pointer;background:#171b19}
+#level1 canvas{image-rendering:pixelated;background:#d18e79}
+button,select{background:#30271e;color:#ffe8b5;border:1px solid #aa874b;border-radius:4px;padding:8px;cursor:pointer}
+#level1 button,#level1 input{margin:8px;accent-color:#b9a35a}
+label{display:inline-block}small{color:#d1bfa9}button[hidden],[hidden]{display:none!important}
+#game{position:relative}#inv{position:absolute;top:2%;left:2%;display:flex;gap:6px}
+#inv button{display:flex;align-items:center;gap:5px;font:bold 16px Georgia;padding:4px 7px}
+#inv img{width:24px;height:24px;object-fit:contain}
+#inv .sel{border-color:#ffe07c;box-shadow:0 0 7px #f4b745}
+#msg{position:absolute;bottom:3%;left:5%;right:5%;padding:12px;background:#281e18ee;border:2px solid #b68b49;border-radius:6px;font:clamp(12px,1.8vw,22px) Georgia;cursor:pointer;white-space:pre-line}
+#msg:empty{display:none}#game #buy{position:absolute;right:3%;bottom:5%;z-index:3;max-width:90%;padding:10px 16px;font:bold clamp(12px,1.8vw,20px) Georgia;background:#38271bf5;border:2px solid #d5b66e;border-radius:6px;box-shadow:0 2px 6px #0008;color:#ffe8b5}#game #buy:hover,#game #buy:focus-visible{background:#54412b;border-color:#ffe07c}#tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#level2:not([hidden]) #game{animation:sceneEnter .45s ease-out both} @keyframes sceneEnter{from{opacity:0}to{opacity:1}}
+footer{margin:12px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#level1{position:relative}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#211c20df;font:20px Georgia;text-align:center;padding:20px}
+#controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+#controls p{margin:0;font-size:14px;color:#d1bfa9}
+#level1 button{margin:0}
+canvas{touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffe07c;outline-offset:3px}
+@media (orientation:landscape) and (max-height:750px){body{max-width:min(1100px,calc((100vh - 135px) * 1.7778));margin:6px auto}h2{font-size:20px;margin:4px 0}footer{margin:6px 0}}
+</style></head><body><h2>Пятая стихия</h2>
+<section id="level1"><canvas width="960" height="540" id="c" aria-label="Игровой экран"></canvas><div id="loading" role="status">Загрузка игры…</div><section id="controls" hidden><p>Щелчок по игровому экрану — прыжок.</p><button id="pause">Пауза</button><button id="reset">Начать уровень заново</button></section></section>
+<section id="level2" hidden><div id="game"><canvas id="c2" width="1000" height="564" aria-label="Карта города"></canvas><div id="inv"></div><div id="msg"></div><button id="buy" type="button" title="Обменять 1 лист Тукла на 1 яблоко" hidden>Получить яблоко</button></div><div id="tools"><button id="reset2">Начать уровень заново</button><small>Щелчок по карте — движение или взаимодействие.</small></div></section>
+<footer><button id="full">Полный экран</button><button id="restartGame">Начать игру заново</button><small id="audioStatus" hidden role="status"></small></footer>
+<script src="js/loader.js"></script><script src="js/audio-data.js"></script><script src="js/music.js"></script><script src="js/level2.js"></script><script src="js/level1.js"></script><script src="js/ui.js"></script></body></html>
